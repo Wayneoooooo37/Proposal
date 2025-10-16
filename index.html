@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Ling Bae 💕 Hong Bae</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Hero Video Section -->
+    <section class="hero-video">
+        <div class="video-background">
+            <!-- Video element with fallback -->
+            <video autoplay muted loop playsinline>
+                <source src="https://player.vimeo.com/external/195913085.sd.mp4?s=7c12f7a83de62a8900fd2e71a9a3049d6f2a6a6a&profile_id=164" type="video/mp4">
+                <!-- Fallback background image -->
+                <div class="video-fallback"></div>
+            </video>
+        </div>
+        <div class="hero-overlay">
+            <div class="hero-content-center">
+                <div class="floating-lanterns">
+                    <div class="lantern lantern-1">🏮</div>
+                    <div class="lantern lantern-2">🏮</div>
+                    <div class="lantern lantern-3">🏮</div>
+                    <div class="lantern lantern-4">🏮</div>
+                    <div class="lantern lantern-5">🏮</div>
+                </div>
+                <h1 class="hero-title">Ling Bae<br>💕<br>Hong Bae</h1>
+                <p class="hero-subtitle">Like Rapunzel's dream of seeing the floating lights, this is our journey to discover beautiful moments and hidden treasures in our love story.</p>
+                <p class="hero-cta-text">Will you join me on this adventure? 🌟</p>
+                <button class="start-exploring-btn" onclick="scrollToContent()">START EXPLORING</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Question Page 1 -->
+    <section class="question-section" id="main-content" data-page="1">
+        <div class="question-container">
+            <div class="question-content">
+                <div class="page-indicator">
+                    <span class="page-number">密室逃脫 - 第一關</span>
+                </div>
+                
+                <div class="mystery-photo">
+                    <img src="step1-photo.png" 
+                         alt="Mystery location" 
+                         class="blurred-image" 
+                         id="mystery-image-1">
+                    <div class="photo-overlay" id="photo-overlay-1">
+                        <span class="unlock-text">Answer correctly to reveal! 🔓</span>
+                    </div>
+                </div>
+                
+                <div class="question-box">
+                    
+                    <div class="hints-section">
+                        <p class="hints-title">💡並不是一個樣喔：</p>
+                        <div class="chinese-riddle">
+                            <p>王子聽狐狸，</p>
+                            <p>獨特又神祕，</p>
+                            <p>隱匿因特拉，</p>
+                            <p>尋覓首位處。</p>
+                        </div>
+                    </div>
+                    
+                    <div class="answer-section">
+                        <input type="text" 
+                               id="answer-input-1" 
+                               class="answer-input" 
+                               placeholder="正確輸入地方名"
+                               autocomplete="off">
+                        <button class="submit-btn" onclick="checkAnswer(1)">試試佢</button>
+                    </div>
+                    
+                    <div class="feedback-section" id="feedback-1">
+                        <!-- Feedback will appear here -->
+                    </div>
+                    
+                    <div class="next-page-section" id="next-page-1" style="display: none;">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Question Page 2 -->
+    <section class="question-section" id="question-page-2" data-page="2" style="display: none;">
+        <div class="question-container">
+            <div class="question-content">
+                <div class="page-indicator">
+                    <span class="page-number">密室逃脫 - 第二關</span>
+                </div>
+                
+                <div class="mystery-photo">
+                    <img src="https://media.jungfrau.ch/image/upload/ar_16:9,c_crop,fl_lossy,q_auto/c_scale,w_3153/v1514537438/fileadmin/Harder_Kulm/Harder-Kulm-Panorama-Restaurant.jpg" 
+                         alt="Mystery location" 
+                         class="blurred-image" 
+                         id="mystery-image-2">
+                    <div class="photo-overlay" id="photo-overlay-2">
+                        <span class="unlock-text">Answer correctly to reveal! 🔓</span>
+                    </div>
+                </div>
+                
+                <div class="question-box">
+                    
+                    <div class="hints-section">
+                        <p class="hints-title">💡邊有咁容易：</p>
+                        <div class="chinese-riddle">
+                            <p>去呢個地方，</p>
+                            <p>你話難又得，</p>
+                            <p>你話硬又得。</p>
+                        </div>
+                    </div>
+                    
+                    <div class="answer-section">
+                        <input type="text" 
+                               id="answer-input-2" 
+                               class="answer-input" 
+                               placeholder="正確輸入地方名"
+                               autocomplete="off">
+                        <button class="submit-btn" onclick="checkAnswer(2)">試試佢</button>
+                    </div>
+                    
+                    <div class="feedback-section" id="feedback-2">
+                        <!-- Feedback will appear here -->
+                    </div>
+                    
+                    <div class="next-page-section" id="next-page-2" style="display: none;">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Question Page 3 -->
+    <section class="question-section" id="question-page-3" data-page="3" style="display: none;">
+        <div class="question-container">
+            <div class="question-content">
+                <div class="page-indicator">
+                    <span class="page-number">密室逃脫 - 第三關</span>
+                </div>
+                
+                <div class="mystery-photo">
+                    <img src="step3-photo.png" 
+                         alt="Mystery location" 
+                         class="blurred-image" 
+                         id="mystery-image-3">
+                    <div class="photo-overlay" id="photo-overlay-3">
+                        <span class="unlock-text">Answer correctly to reveal! 🔓</span>
+                    </div>
+                </div>
+                
+                <div class="question-box">
+                    
+                    <div class="hints-section">
+                        <p class="hints-title">💡並不是一個樣喔：</p>
+                        <div class="chinese-riddle">
+                            <p>王子聽狐狸，</p>
+                            <p>獨特又神祕，</p>
+                            <p>隱匿因特拉，</p>
+                            <p>尋覓首位處。</p>
+                        </div>
+                    </div>
+                    
+                    <div class="answer-section">
+                        <input type="text" 
+                               id="answer-input-3" 
+                               class="answer-input" 
+                               placeholder="正確輸入地方名"
+                               autocomplete="off">
+                        <button class="submit-btn" onclick="checkAnswer(3)">試試佢</button>
+                    </div>
+                    
+                    <div class="feedback-section" id="feedback-3">
+                        <!-- Feedback will appear here -->
+                    </div>
+                    
+                    <div class="next-page-section" id="next-page-3" style="display: none;">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <script src="script.js"></script>
+</body>
+</html>
