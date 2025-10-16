@@ -125,20 +125,14 @@ class ScrollableProposal {
         const correctAnswersMap = {
             1: ['blumenwerkstatt rudolf haefliger ag'],
             2: ['harder kulm'],
-            3: ['smile', 'your smile', 'my smile', 'smiling', 'laugh', 'laughter', 'laughing']
+            3: ['lauterbrunnen']
         };
         
         const correctAnswers = correctAnswersMap[pageNumber] || [];
         
-        // For page 1 and 2, require EXACT match only
+        // For all pages, require EXACT match only
         let isCorrect = false;
-        if (pageNumber === 1 || pageNumber === 2) {
-            isCorrect = correctAnswers.includes(userAnswer);
-        } else {
-            isCorrect = correctAnswers.some(answer => 
-                userAnswer.includes(answer) || answer.includes(userAnswer)
-            );
-        }
+        isCorrect = correctAnswers.includes(userAnswer);
         
         // Clear previous feedback
         feedback.innerHTML = '';
@@ -147,8 +141,8 @@ class ScrollableProposal {
             // Success messages for each page - Tangled themed
             const successMessages = {
                 1: "我再不去看那些玫瑰。因為我明白，我的玫瑰確實是世界上獨一無二的。",
-                2: "我再不去看那些玫瑰。因為我明白，我的玫瑰確實是世界上獨一無二的。",
-                3: "✨ Yes! Your smile became my new dream, just like the floating lanterns!"
+                2: "你可能只是這個世界上的一個人，但對某個人來說，你就是全世界",
+                3: "勇敢踏出舒適圈去冒險，你將發現所有的收穫都是值得的"
             };
             
             // Correct answer
@@ -173,7 +167,12 @@ class ScrollableProposal {
                     this.createLittlePrinceAnimation();
                 }, 500);
             } else if (pageNumber === 2) {
-                console.log('Page 2 correct answer - triggering Tangled lantern animation');
+                console.log('Page 2 correct answer - triggering Toy Story animation');
+                setTimeout(() => {
+                    this.createToyStoryAnimation();
+                }, 500);
+            } else if (pageNumber === 3) {
+                console.log('Page 3 correct answer - triggering Tangled lantern animation');
                 setTimeout(() => {
                     this.createTangledAnimation();
                 }, 500);
@@ -193,7 +192,7 @@ class ScrollableProposal {
             const errorMessages = {
                 1: "再諗諗呢🤔",
                 2: "再諗諗呢🤔",
-                3: "❌ Close, but think about what makes you radiant and brightens my day... 😊"
+                3: "再諗諗呢🤔"
             };
             
             // Incorrect answer
@@ -294,7 +293,7 @@ class ScrollableProposal {
         
         document.body.appendChild(animationContainer);
 
-        // The Little Prince story elements using emojis (reliable)
+        // The Little Prince story elements using emojis (Disney style)
         const elements = ['🤴', '🌹', '⭐', '🌟', '💫', '🦊', '🦊'];
         
         // Create fog/cloud overlay using emojis
@@ -362,7 +361,112 @@ class ScrollableProposal {
         }, 8000);
     }
 
-    // Create Tangled themed animation for page 2
+    // Create Toy Story themed animation for page 2
+    createToyStoryAnimation() {
+        console.log('Starting Toy Story animation');
+        
+        // Create full-screen animation container
+        const animationContainer = document.createElement('div');
+        animationContainer.style.position = 'fixed';
+        animationContainer.style.top = '0';
+        animationContainer.style.left = '0';
+        animationContainer.style.width = '100vw';
+        animationContainer.style.height = '100vh';
+        animationContainer.style.pointerEvents = 'none';
+        animationContainer.style.zIndex = '999';
+        animationContainer.style.overflow = 'hidden';
+        animationContainer.style.background = 'linear-gradient(to bottom, rgba(135, 206, 250, 0.3) 0%, rgba(255, 255, 224, 0.2) 100%)';
+        
+        document.body.appendChild(animationContainer);
+
+        // Toy Story themed elements - Woody and Buzz Lightyear focused
+        const elements = ['🤠', '🤠', '🤠', '🚀', '🚀', '🚀', '🦖', '🦖', '⭐', '⭐', '☁️', '🎈', '🧸', '🎯'];
+        
+        // Create floating toys
+        for (let i = 0; i < 30; i++) {
+            setTimeout(() => {
+                const element = document.createElement('div');
+                element.innerHTML = elements[Math.floor(Math.random() * elements.length)];
+                element.style.position = 'absolute';
+                element.style.fontSize = '3rem';
+                element.style.pointerEvents = 'none';
+                element.style.left = Math.random() * 100 + '%';
+                element.style.top = Math.random() * 100 + '%';
+                element.style.zIndex = '1001';
+                element.style.opacity = '0';
+                element.style.animation = 'toyFloat 6s ease-in-out infinite';
+                element.style.animationDelay = Math.random() * 2 + 's';
+                element.style.filter = 'drop-shadow(0 3px 6px rgba(0, 0, 0, 0.3))';
+                
+                animationContainer.appendChild(element);
+                console.log('Added floating toy');
+            }, i * 80);
+        }
+
+        // Add Woody (cowboy) at the bottom left
+        setTimeout(() => {
+            const woody = document.createElement('div');
+            woody.innerHTML = '🤠';
+            woody.style.position = 'absolute';
+            woody.style.fontSize = '5rem';
+            woody.style.pointerEvents = 'none';
+            woody.style.left = '15%';
+            woody.style.bottom = '10%';
+            woody.style.zIndex = '1003';
+            woody.style.opacity = '0';
+            woody.style.animation = 'characterBounce 3s ease-out forwards';
+            woody.style.filter = 'drop-shadow(0 5px 10px rgba(0, 0, 0, 0.4))';
+            
+            animationContainer.appendChild(woody);
+            console.log('Added Woody');
+        }, 500);
+        
+        // Add Buzz Lightyear (rocket/astronaut) at the bottom right
+        setTimeout(() => {
+            const buzz = document.createElement('div');
+            buzz.innerHTML = '🚀';
+            buzz.style.position = 'absolute';
+            buzz.style.fontSize = '5rem';
+            buzz.style.pointerEvents = 'none';
+            buzz.style.right = '15%';
+            buzz.style.bottom = '10%';
+            buzz.style.zIndex = '1003';
+            buzz.style.opacity = '0';
+            buzz.style.animation = 'buzzFly 3s ease-out forwards';
+            buzz.style.filter = 'drop-shadow(0 5px 10px rgba(0, 0, 0, 0.4))';
+            
+            animationContainer.appendChild(buzz);
+            console.log('Added Buzz Lightyear');
+        }, 800);
+        
+        // Add "To Infinity and Beyond" stars
+        for (let i = 0; i < 10; i++) {
+            setTimeout(() => {
+                const star = document.createElement('div');
+                star.innerHTML = '⭐';
+                star.style.position = 'absolute';
+                star.style.fontSize = '2rem';
+                star.style.pointerEvents = 'none';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 50 + '%';
+                star.style.zIndex = '1000';
+                star.style.opacity = '0';
+                star.style.animation = 'starTwinkle 4s ease-in-out infinite';
+                star.style.animationDelay = Math.random() * 2 + 's';
+                
+                animationContainer.appendChild(star);
+            }, i * 150);
+        }
+
+        // Remove the entire animation container after 10 seconds
+        setTimeout(() => {
+            if (animationContainer.parentNode) {
+                animationContainer.parentNode.removeChild(animationContainer);
+            }
+        }, 10000);
+    }
+
+    // Create Tangled themed animation for page 3
     createTangledAnimation() {
         console.log('Starting Tangled lantern animation');
         
@@ -633,6 +737,66 @@ style.textContent = `
         100% {
             transform: scale(1);
             opacity: 0.7;
+        }
+    }
+    
+    @keyframes toyFloat {
+        0%, 100% {
+            transform: translateY(0) rotate(0deg) scale(1);
+            opacity: 0.8;
+        }
+        25% {
+            transform: translateY(-20px) rotate(10deg) scale(1.1);
+            opacity: 1;
+        }
+        50% {
+            transform: translateY(-10px) rotate(-10deg) scale(0.9);
+            opacity: 0.9;
+        }
+        75% {
+            transform: translateY(-15px) rotate(5deg) scale(1.05);
+            opacity: 0.95;
+        }
+    }
+    
+    @keyframes characterBounce {
+        0% {
+            transform: translateY(100px) scale(0);
+            opacity: 0;
+        }
+        50% {
+            transform: translateY(-10px) scale(1.1);
+            opacity: 1;
+        }
+        100% {
+            transform: translateY(0) scale(1);
+            opacity: 1;
+        }
+    }
+    
+    @keyframes buzzFly {
+        0% {
+            transform: translateY(100px) translateX(100px) rotate(45deg) scale(0);
+            opacity: 0;
+        }
+        50% {
+            transform: translateY(-20px) translateX(-10px) rotate(-5deg) scale(1.2);
+            opacity: 1;
+        }
+        100% {
+            transform: translateY(0) translateX(0) rotate(0deg) scale(1);
+            opacity: 1;
+        }
+    }
+    
+    @keyframes starTwinkle {
+        0%, 100% {
+            transform: scale(0.8) rotate(0deg);
+            opacity: 0.3;
+        }
+        50% {
+            transform: scale(1.3) rotate(180deg);
+            opacity: 1;
         }
     }
 `;
