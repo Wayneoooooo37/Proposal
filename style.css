@@ -300,7 +300,8 @@ body {
 .mystery-photo {
     position: relative;
     width: 100%;
-    height: 250px;
+    height: 180px;
+    aspect-ratio: 16 / 9;
     border-radius: 15px;
     overflow: hidden;
     margin-bottom: 30px;
@@ -928,46 +929,73 @@ body {
 
 /* Samsung Galaxy Z Flip 4 Exact Optimization (1080x2640, 22:9 aspect ratio) */
 @media screen and (max-width: 1080px) {
+    body {
+        font-size: 16px;
+    }
+    
     .hero-title {
-        font-size: 3.2rem;
-        line-height: 1.1;
-        margin-bottom: 30px;
-        padding: 0 40px;
+        font-size: 2.8rem;
+        line-height: 1.2;
+        margin-bottom: 25px;
+        padding: 0 30px;
     }
     
     .hero-subtitle {
-        font-size: 1.1rem;
-        margin-bottom: 20px;
-        padding: 0 60px;
-        line-height: 1.5;
+        font-size: 1.8rem;
+        margin-bottom: 25px;
+        padding: 0 40px;
+        line-height: 1.4;
+        font-weight: 600;
     }
     
     .hero-cta-text {
-        font-size: 1.3rem;
-        margin-bottom: 40px;
-        padding: 0 40px;
+        font-size: 1.2rem;
+        margin-bottom: 35px;
+        padding: 0 30px;
     }
     
     .start-exploring-btn {
-        padding: 18px 40px;
-        font-size: 1.1rem;
-        margin-bottom: 80px;
+        padding: 16px 35px;
+        font-size: 1rem;
+        margin-bottom: 60px;
     }
     
-    /* Question section for Galaxy Z Flip 4 */
+    /* Question section for Galaxy Z Flip 4 narrow screen */
     .question-content {
-        padding: 60px 40px;
-        margin: 40px 20px;
+        padding: 30px 20px;
+        margin: 20px 15px;
+    }
+    
+    .page-indicator {
+        padding: 6px 16px;
+        margin-bottom: 15px;
+    }
+    
+    .page-number {
+        font-size: 0.85rem;
     }
     
     .question-title {
-        font-size: 2rem;
-        margin-bottom: 40px;
+        font-size: 1.5rem;
+        margin-bottom: 25px;
     }
     
+    /* Landscape photo frame optimized for narrow screen */
     .mystery-photo {
-        height: 300px;
-        margin-bottom: 40px;
+        height: 200px;
+        max-height: 200px;
+        aspect-ratio: 16 / 9;
+        margin-bottom: 25px;
+        border-radius: 12px;
+    }
+    
+    .blurred-image {
+        object-fit: cover;
+        object-position: center;
+    }
+    
+    .unlock-text {
+        font-size: 1rem;
     }
     
     .question-text {
@@ -976,28 +1004,39 @@ body {
     }
     
     .hints-section {
-        padding: 25px;
-        margin-bottom: 30px;
+        padding: 18px;
+        margin-bottom: 20px;
     }
     
     .hints-title {
-        font-size: 1.2rem;
+        font-size: 1rem;
+    }
+    
+    .chinese-riddle p {
+        font-size: 1rem;
+        line-height: 1.6;
+        margin: 6px 0;
     }
     
     .hints-list li {
-        font-size: 1rem;
-        margin-bottom: 12px;
+        font-size: 0.95rem;
+        margin-bottom: 10px;
     }
     
     .answer-input {
-        padding: 20px;
-        font-size: 1.1rem;
-        border-radius: 15px;
+        padding: 15px;
+        font-size: 1rem;
+        border-radius: 12px;
     }
     
     .submit-btn {
-        padding: 18px 40px;
-        font-size: 1.1rem;
+        padding: 15px 35px;
+        font-size: 1rem;
+    }
+    
+    .feedback-message {
+        font-size: 0.95rem;
+        padding: 12px 18px;
     }
     
     .story-card {
@@ -1049,6 +1088,11 @@ body {
     
     .hero-cta-text {
         font-size: 1.1rem;
+    }
+    
+    .mystery-photo {
+        height: 150px;
+        aspect-ratio: 16 / 9;
     }
     
     .logo {
