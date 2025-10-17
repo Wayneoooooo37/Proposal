@@ -14,7 +14,7 @@ html {
 }
 
 body {
-    font-family: 'Poppins', sans-serif;
+    font-family: 'Noto Serif TC', 'ZCOOL XiaoWei', 'Poppins', serif;
     line-height: 1.6;
     color: #333;
     background: #fff;
@@ -107,7 +107,7 @@ body {
     z-index: 2;
     width: 100%;
     height: 100%;
-    background: rgba(0, 0, 0, 0.4);
+    background: rgba(0, 0, 0, 0.6);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -120,22 +120,28 @@ body {
 }
 
 .hero-title {
-    font-size: 3.5rem;
-    font-weight: 700;
+    font-family: 'Great Vibes', 'Allura', cursive;
+    font-size: 5rem;
+    font-weight: 400;
     color: white;
-    margin-bottom: 30px;
-    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
-    line-height: 1.2;
+    margin-bottom: 40px;
+    text-shadow: 3px 3px 8px rgba(0,0,0,0.8), 0 0 25px rgba(255, 154, 158, 0.6), 0 0 40px rgba(255, 154, 158, 0.4);
+    line-height: 1.4;
+    letter-spacing: 3px;
 }
 
 .hero-subtitle {
+    font-family: 'Ma Shan Zheng', 'ZCOOL XiaoWei', 'Noto Serif TC', cursive;
     font-size: 1.2rem;
-    color: rgba(255, 255, 255, 0.9);
-    margin-bottom: 20px;
-    text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+    color: rgba(255, 255, 255, 0.95);
+    margin-bottom: 50px;
+    text-shadow: 2px 2px 6px rgba(0,0,0,0.8), 0 0 20px rgba(255, 154, 158, 0.5);
     max-width: 600px;
     margin-left: auto;
     margin-right: auto;
+    font-weight: 600;
+    letter-spacing: 3px;
+    white-space: nowrap;
 }
 
 .hero-cta-text {
@@ -147,25 +153,25 @@ body {
 }
 
 .start-exploring-btn {
-    background: transparent;
+    font-family: 'ZCOOL XiaoWei', 'Noto Serif TC', 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
     color: white;
-    border: 2px solid rgba(255, 255, 255, 0.8);
-    padding: 15px 40px;
-    border-radius: 30px;
-    font-size: 1rem;
-    font-weight: 600;
+    border: none;
+    padding: 18px 50px;
+    border-radius: 40px;
+    font-size: 1.3rem;
+    font-weight: 700;
     cursor: pointer;
     transition: all 0.3s ease;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    backdrop-filter: blur(10px);
-    background: rgba(255, 255, 255, 0.1);
+    letter-spacing: 3px;
+    box-shadow: 0 8px 25px rgba(255, 154, 158, 0.5);
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
 }
 
 .start-exploring-btn:hover {
-    background: rgba(255, 255, 255, 0.2);
-    transform: translateY(-2px);
-    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    background: linear-gradient(135deg, #fecfef 0%, #ff9a9e 100%);
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 12px 35px rgba(255, 154, 158, 0.7);
 }
 
 /* Tangled-themed floating lanterns */
@@ -250,17 +256,46 @@ body {
 
 /* Interactive Question Section */
 .question-section {
+    position: relative;
     min-height: 100vh;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
     display: flex;
     align-items: center;
     justify-content: center;
     padding: 40px 20px;
     scroll-snap-align: start;
     scroll-snap-stop: always;
+    overflow: hidden;
+}
+
+.question-section .video-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+}
+
+.question-section .video-background video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.question-section::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(102, 126, 234, 0.7);
+    z-index: 1;
 }
 
 .question-container {
+    position: relative;
+    z-index: 2;
     max-width: 600px;
     width: 100%;
 }
@@ -283,11 +318,11 @@ body {
 }
 
 .page-number {
+    font-family: 'ZCOOL XiaoWei', 'Noto Serif TC', sans-serif;
     font-size: 0.9rem;
     font-weight: 600;
     color: #667eea;
-    text-transform: uppercase;
-    letter-spacing: 1px;
+    letter-spacing: 2px;
 }
 
 .question-title {
@@ -364,10 +399,12 @@ body {
 }
 
 .hints-title {
+    font-family: 'ZCOOL XiaoWei', 'Noto Serif TC', sans-serif;
     font-size: 1.1rem;
     font-weight: 600;
     color: #667eea;
     margin-bottom: 10px;
+    letter-spacing: 1px;
 }
 
 .hints-list {
@@ -398,13 +435,14 @@ body {
 }
 
 .chinese-riddle p {
-    font-size: 1.1rem;
-    line-height: 1.8;
+    font-family: 'Ma Shan Zheng', 'ZCOOL XiaoWei', 'Noto Serif TC', serif;
+    font-size: 1.2rem;
+    line-height: 1.9;
     color: #333;
-    margin: 8px 0;
+    margin: 10px 0;
     font-weight: 500;
     text-align: center;
-    font-family: 'Poppins', 'Microsoft YaHei', '微软雅黑', sans-serif;
+    letter-spacing: 2px;
 }
 
 .answer-section {
@@ -455,11 +493,13 @@ body {
 }
 
 .feedback-message {
+    font-family: 'ZCOOL XiaoWei', 'Noto Serif TC', sans-serif;
     padding: 10px 20px;
     border-radius: 10px;
     font-weight: 500;
     text-align: center;
     animation: fadeIn 0.5s ease-in-out;
+    letter-spacing: 1px;
 }
 
 .feedback-correct {
@@ -934,30 +974,30 @@ body {
     }
     
     .hero-title {
-        font-size: 2.8rem;
-        line-height: 1.2;
-        margin-bottom: 25px;
+        font-family: 'Great Vibes', 'Allura', cursive;
+        font-size: 3.5rem;
+        font-weight: 400;
+        line-height: 1.4;
+        margin-bottom: 30px;
         padding: 0 30px;
+        letter-spacing: 2px;
     }
     
     .hero-subtitle {
         font-size: 1.8rem;
-        margin-bottom: 25px;
+        margin-bottom: 40px;
         padding: 0 40px;
         line-height: 1.4;
         font-weight: 600;
-    }
-    
-    .hero-cta-text {
-        font-size: 1.2rem;
-        margin-bottom: 35px;
-        padding: 0 30px;
+        letter-spacing: 0.5px;
+        white-space: nowrap;
     }
     
     .start-exploring-btn {
-        padding: 16px 35px;
-        font-size: 1rem;
+        padding: 16px 40px;
+        font-size: 1.2rem;
         margin-bottom: 60px;
+        letter-spacing: 1.5px;
     }
     
     /* Question section for Galaxy Z Flip 4 narrow screen */
@@ -1077,17 +1117,23 @@ body {
 /* General Mobile Responsiveness */
 @media (max-width: 480px) {
     .hero-title {
-        font-size: 2.5rem;
-        line-height: 1.1;
+        font-family: 'Great Vibes', 'Allura', cursive;
+        font-size: 2.8rem;
+        font-weight: 400;
+        line-height: 1.4;
+        letter-spacing: 2px;
     }
     
     .hero-subtitle {
-        font-size: 0.95rem;
+        font-size: 1.3rem;
         padding: 0 20px;
+        font-weight: 600;
+        white-space: nowrap;
     }
     
-    .hero-cta-text {
+    .start-exploring-btn {
         font-size: 1.1rem;
+        padding: 15px 35px;
     }
     
     .mystery-photo {
@@ -1146,6 +1192,35 @@ body {
     .video-background video {
         object-position: center center;
     }
+}
+
+/* Restaurant Reveal for Final Page */
+.restaurant-reveal-final {
+    text-align: center;
+    padding: 30px 20px;
+    background: linear-gradient(135deg, rgba(255, 154, 158, 0.15) 0%, rgba(254, 207, 239, 0.15) 100%);
+    border-radius: 15px;
+    animation: fadeIn 1s ease-in-out;
+}
+
+.restaurant-message {
+    font-family: 'Ma Shan Zheng', 'ZCOOL XiaoWei', 'Noto Serif TC', cursive;
+    font-size: 2rem;
+    color: #ff9a9e;
+    font-weight: 700;
+    margin-bottom: 20px;
+    animation: pulse 2s infinite;
+    letter-spacing: 3px;
+}
+
+.restaurant-name-final {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 1.5rem;
+    color: #667eea;
+    font-weight: 600;
+    line-height: 1.6;
+    margin: 0;
+    letter-spacing: 1px;
 }
 
 /* Smooth transitions between pages */

@@ -125,7 +125,8 @@ class ScrollableProposal {
         const correctAnswersMap = {
             1: ['blumenwerkstatt rudolf haefliger ag'],
             2: ['harder kulm'],
-            3: ['lauterbrunnen']
+            3: ['lauterbrunnen'],
+            4: ['marry me']
         };
         
         const correctAnswers = correctAnswersMap[pageNumber] || [];
@@ -142,15 +143,9 @@ class ScrollableProposal {
             const successMessages = {
                 1: "我再不去看那些玫瑰。因為我明白，我的玫瑰確實是世界上獨一無二的。",
                 2: "你可能只是這個世界上的一個人，但對某個人來說，你就是全世界",
-                3: "勇敢踏出舒適圈去冒險，你將發現所有的收穫都是值得的"
+                3: "勇敢踏出舒適圈去冒險，你將發現所有的收穫都是值得的",
+                4: "✨ 完美！今晚我們就去這裡！準備好迎接驚喜了嗎？ 💕"
             };
-            
-            // Correct answer
-            feedback.innerHTML = `
-                <div class="feedback-message feedback-correct">
-                    ${successMessages[pageNumber]}
-                </div>
-            `;
             
             // Reveal the photo
             if (mysteryImage) {
@@ -158,6 +153,36 @@ class ScrollableProposal {
             }
             if (photoOverlay) {
                 photoOverlay.classList.add('hidden');
+            }
+            
+            // Special handling for page 4 (proposal page)
+            if (pageNumber === 4) {
+                // Directly replace riddle with restaurant reveal (no success message)
+                setTimeout(() => {
+                    // Replace the riddle with restaurant reveal
+                    const hintsSection = document.querySelector('#final-page .hints-section');
+                    if (hintsSection) {
+                        hintsSection.innerHTML = `
+                            <div class="restaurant-reveal-final">
+                                <p class="restaurant-message">💍 食飯慶祝 💍</p>
+                                <h3 class="restaurant-name-final">1910 Gourmet by Hausers</h3>
+                            </div>
+                        `;
+                    }
+                    
+                    // Hide answer input section
+                    const answerSection = document.querySelector('#final-page .answer-section');
+                    if (answerSection) {
+                        answerSection.style.display = 'none';
+                    }
+                }, 500);
+            } else {
+                // Show success message for other pages
+                feedback.innerHTML = `
+                    <div class="feedback-message feedback-correct">
+                        ${successMessages[pageNumber]}
+                    </div>
+                `;
             }
             
             // Trigger special animations for specific pages
@@ -192,7 +217,8 @@ class ScrollableProposal {
             const errorMessages = {
                 1: "再諗諗呢🤔",
                 2: "再諗諗呢🤔",
-                3: "再諗諗呢🤔"
+                3: "再諗諗呢🤔",
+                4: "再諗諗呢🤔"
             };
             
             // Incorrect answer
@@ -213,15 +239,22 @@ class ScrollableProposal {
         // Remove the scroll lock for this specific transition
         const nextPageNumber = currentPageNumber + 1;
         
-        if (nextPageNumber <= 3) {
+        if (nextPageNumber === 2 || nextPageNumber === 3) {
             // Enable scroll to next question page
             const nextPage = document.getElementById(`question-page-${nextPageNumber}`);
             if (nextPage) {
                 nextPage.style.display = 'block';
             }
-        } else {
-            // All questions completed - could add final message or redirect
-            console.log('All questions completed!');
+        } else if (nextPageNumber === 4) {
+            // Show final restaurant page (looks like another question)
+            const finalPage = document.getElementById('final-page');
+            if (finalPage) {
+                finalPage.style.display = 'block';
+                console.log('Showing final restaurant page');
+            }
+        } else if (nextPageNumber === 5) {
+            // Journey complete!
+            console.log('All challenges completed! 🎉');
         }
     }
     
